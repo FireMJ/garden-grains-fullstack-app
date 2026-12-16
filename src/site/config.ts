@@ -2,6 +2,7 @@ export interface SiteNavItem {
   label: string;
   href: string;
   kind: "route" | "gift-cards" | "order";
+  headerAction?: boolean;
 }
 
 export interface SiteHours {
@@ -52,6 +53,7 @@ export const siteConfig: SiteConfig = {
   nav: [
     { label: "About", href: "/about", kind: "route" },
     { label: "Menu", href: "/menu", kind: "route" },
+    { label: "Events & Catering", href: "/events", kind: "route", headerAction: true },
     { label: "Gift Cards", href: novelGiftCardsUrl, kind: "gift-cards" },
     { label: "Order via WhatsApp", href: "", kind: "order" },
   ],

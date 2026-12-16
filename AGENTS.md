@@ -2,7 +2,7 @@
 
 ## Active product
 
-This repository is an editorial restaurant website. The only active routes are `/`, `/about`, and `/menu`. Removed commerce, account, operational, and legacy public features are documented under [`.docs`](.docs/README.md) and remain recoverable from baseline commit `20d2ce5`.
+This repository is an editorial restaurant website. The active routes are `/`, `/about`, `/menu`, and `/events`. Removed commerce, account, operational, and legacy public features are documented under [`.docs`](.docs/README.md) and remain recoverable from baseline commit `20d2ce5`.
 
 ## Architecture rules
 
@@ -12,6 +12,7 @@ This repository is an editorial restaurant website. The only active routes are `
 - Preserve the Nkora-derived design tokens and patterns in [the style guide](.docs/style-guide/README.md).
 - Display copy uses the local display font; body copy uses Inter.
 - Booking uses the manually opened Novel widget. Gift Cards uses the configured Novel URL.
+- `/events` is a public events and catering enquiry form for groups of 20 or more. It prepares a user-reviewed WhatsApp message and does not reserve dates, persist personal data, or take payment.
 - Missing Novel values must not crash the site; the corresponding visible CTA is a no-op.
 - Orders leave the site through a prefilled `wa.me` message. Do not reintroduce cart or checkout behavior without following the restoration docs.
 - Do not make the public pages depend on Firebase or other secrets.

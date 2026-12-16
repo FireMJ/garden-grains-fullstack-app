@@ -29,15 +29,19 @@ export function useSiteActions() {
   return context;
 }
 
-function NavItem({ item, onNavigate, mobile = false, compact = false }: { item: SiteNavItem; onNavigate?: () => void; mobile?: boolean; compact?: boolean }) {
+function NavItem({ item, onNavigate, mobile = false, compact = false, featured = false }: { item: SiteNavItem; onNavigate?: () => void; mobile?: boolean; compact?: boolean; featured?: boolean }) {
   const pathname = usePathname();
   const { openOrder } = useSiteActions();
   const sizeClass = mobile
     ? "border-b border-[#fef5b3]/20 py-7 text-4xl sm:text-5xl"
     : compact
       ? "min-h-8 shrink-0 text-[clamp(0.65rem,1.1vw,1rem)]"
-      : "min-h-8 text-base";
-  const className = `${sizeClass} font-display inline-flex items-center uppercase leading-none text-[#fef5b3] transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fef5b3] ${item.kind === "route" && pathname === item.href ? "text-white" : ""}`;
+      : featured
+        ? "min-h-10 shrink-0 text-xs"
+        : "min-h-8 text-base";
+  const featuredClass = featured && !mobile && !compact ? "rounded-full border border-[#fef5b3]/70 px-5 py-3 tracking-[0.08em] hover:bg-[#fef5b3] hover:text-[#24201a]" : "";
+  const hoverClass = featured && !mobile && !compact ? "" : "hover:text-white";
+  const className = `${sizeClass} font-display inline-flex items-center uppercase leading-none text-[#fef5b3] transition ${hoverClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fef5b3] ${featuredClass} ${item.kind === "route" && pathname === item.href ? "text-white" : ""}`;
 
   if (item.kind === "order") {
     return (
@@ -60,6 +64,8 @@ function NavItem({ item, onNavigate, mobile = false, compact = false }: { item: 
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerAction = siteConfig.nav.find((item) => item.headerAction);
+  const primaryNav = siteConfig.nav.filter((item) => !item.headerAction);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -82,11 +88,12 @@ function Header() {
       <header className={`fixed inset-x-0 top-0 z-50 px-5 py-6 transition md:px-8 ${scrolled ? "bg-[#24201a]/80 backdrop-blur-md" : "bg-gradient-to-b from-[#24201a]/55 to-transparent"}`}>
         <div className="relative mx-auto flex max-w-[1600px] items-center justify-between">
           <nav className="hidden items-center gap-7 xl:flex">
-            {siteConfig.nav.map((item) => <NavItem key={item.label} item={item} />)}
+            {primaryNav.map((item) => <NavItem key={item.label} item={item} />)}
           </nav>
           <Link href="/" aria-label="Garden and Grains home" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-[1.35rem] leading-none tracking-[0.02em] text-[#fef5b3] transition hover:text-white sm:text-2xl">
             <span aria-hidden="true">GARDEN <span className="inline-block text-[0.6em] align-[0.12em]">&amp;</span> GRAINS</span>
           </Link>
+          {headerAction ? <div className="ml-auto hidden xl:block"><NavItem item={headerAction} featured /></div> : null}
           <button type="button" onClick={() => setMobileOpen((current) => !current)} aria-expanded={mobileOpen} aria-label={mobileOpen ? "Close menu" : "Open menu"} className="ml-auto inline-flex size-11 items-center justify-center rounded-full border border-[#fef5b3]/60 text-[#fef5b3] transition hover:bg-[#fef5b3] hover:text-[#24201a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fef5b3] xl:hidden">
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
